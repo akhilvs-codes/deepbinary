@@ -1,5 +1,5 @@
 import './App.css'
-import PageBuilder from './page/PageBuilder'
+import PageBuilder from './pages/PageBuilder'
 
 
 
