@@ -33,7 +33,6 @@ Implemented using @dnd-kit
 
 
 
-
 Technologies Used
 
 React
@@ -45,6 +44,9 @@ Tailwind CSS
 @dnd-kit (drag and drop)
 
 
+
+
+------------------------------------
 
 
 
