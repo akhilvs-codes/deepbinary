@@ -7,7 +7,7 @@ const TextBlock = ({ text, updateBlock }:{ text?: string, updateBlock: (url: str
   return (
     <div>
 
-      <textarea
+      <textarea className="w-3xs border border-fuchsia-100"
       value={text} onChange={(e)=>updateBlock(e.target.value)} placeholder='Enter your text here'>
 
 

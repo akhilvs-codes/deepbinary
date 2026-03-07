@@ -22,7 +22,7 @@ const MainArea = ({ block, updateBlock }: {
   return (
     <>
 
-      <div className='flex w-full justify-between'
+      <div className='flex w-full justify-between mt-3'
 
 
         style={{ transform: CSS.Transform.toString(transform), transition }}

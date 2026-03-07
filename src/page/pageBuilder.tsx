@@ -3,11 +3,7 @@ import Sidebar from "../components/Sidebar"
 import MainArea from "../components/MainArea"
 import { useLocalStorage } from "../hooks/useLocalStorage"
 import { DndContext, closestCenter } from "@dnd-kit/core"
-import {
-    SortableContext,
-    verticalListSortingStrategy,
-    arrayMove
-} from "@dnd-kit/sortable"
+import { SortableContext,  verticalListSortingStrategy,arrayMove} from "@dnd-kit/sortable"
 import type { Block, BlockType } from "../types/blockTypes"
 
 
@@ -23,9 +19,7 @@ const PageBuilder = () => {
     }
 
 
-
     const updateBlock = (id: string, data: Block) => {
-
 
         setBlocks(prevBlocks => {
             return prevBlocks.map(prevBlock => {
@@ -38,10 +32,8 @@ const PageBuilder = () => {
         })
     }
 
-
     const handleDragEnd = (event) => {
         const { active, over } = event
-
         if (!over || active.id === over.id) return
 
         setBlocks(prev => {
@@ -74,16 +66,11 @@ const PageBuilder = () => {
                 </div>
 
                 <div className="flex items-center">
-
                     <Sidebar addBlock={addBlock}></Sidebar>
                 </div>
 
 
             </div >
-
-
-
-
 
         </>
     )
