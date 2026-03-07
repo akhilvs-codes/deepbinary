@@ -2,9 +2,11 @@
 import Sidebar from "../components/Sidebar"
 import MainArea from "../components/MainArea"
 import { useLocalStorage } from "../hooks/useLocalStorage"
-import { DndContext, closestCenter } from "@dnd-kit/core"
+import { DndContext, closestCenter   } from "@dnd-kit/core"
 import { SortableContext,  verticalListSortingStrategy,arrayMove} from "@dnd-kit/sortable"
 import type { Block, BlockType } from "../types/blockTypes"
+import type { DragEndEvent } from "@dnd-kit/core";
+
 
 
 
@@ -32,7 +34,7 @@ const PageBuilder = () => {
         })
     }
 
-    const handleDragEnd = (event) => {
+    const handleDragEnd = (event:DragEndEvent ) => {
         const { active, over } = event
         if (!over || active.id === over.id) return
 
