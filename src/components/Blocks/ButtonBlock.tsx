@@ -1,9 +1,4 @@
 
-
-
-
-
-
 const ButtonBlock = ({ color, label, onChange }:{color?:string,label?:string,onChange:(data: { label?: string; color?: string })=>void}) => {
 
 

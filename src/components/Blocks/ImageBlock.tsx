@@ -1,10 +1,5 @@
 import type React from "react"
 
-
-
-
-
-
 const ImageBlock = ({ imageUrl, updateBlock }: { imageUrl?: string, updateBlock: (url: string) => void }) => {
 
   console.log(imageUrl, "image");

@@ -1,8 +1,6 @@
 import React from "react"
 
 
-
-
 const TextBlock = ({ text, updateBlock }:{ text?: string, updateBlock: (url: string) => void }) => {
   return (
     <div>

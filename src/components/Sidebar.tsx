@@ -1,9 +1,5 @@
 import type { BlockType } from "../types/blockTypes"
 
-
-
-
-
 const Sidebar = ({ addBlock }: { addBlock: (type: BlockType) => void }) => {
   return (
     <div className='flex flex-col gap-2'>
