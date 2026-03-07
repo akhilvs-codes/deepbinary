@@ -8,17 +8,9 @@ import {
     verticalListSortingStrategy,
     arrayMove
 } from "@dnd-kit/sortable"
+import type { Block, BlockType } from "../types/blockTypes"
 
-export type BlockType = "text" | "image" | "button"
 
-export interface Block {
-    id: string;
-    type: BlockType;
-    content?: string;
-    imageUrl?: string;
-    label?: string;
-    color?: string;
-}
 
 
 const PageBuilder = () => {
@@ -32,7 +24,7 @@ const PageBuilder = () => {
 
 
 
-    const updateBlock = (id: string, data) => {
+    const updateBlock = (id: string, data: Block) => {
 
 
         setBlocks(prevBlocks => {

@@ -5,12 +5,13 @@ import type React from "react"
 
 
 
-const ImageBlock = ({ imageUrl, updateBlock }) => {
+const ImageBlock = ({ imageUrl, updateBlock }: { imageUrl?: string, updateBlock: (url: string) => void }) => {
 
   console.log(imageUrl, "image");
 
   const handleUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
+    if(!file) return
     const url = URL.createObjectURL(file)
     console.log(file, url);
     updateBlock(url)

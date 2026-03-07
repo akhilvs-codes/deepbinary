@@ -1,18 +1,16 @@
+import type { BlockType } from "../types/blockTypes"
 
 
 
 
-import React from 'react'
 
-const Sidebar = ({addBlock}) => {
+const Sidebar = ({ addBlock }: { addBlock: (type: BlockType) => void }) => {
   return (
     <div className='flex flex-col gap-2'>
-    <button onClick={()=>addBlock("text")}>Add text</button>
-    <button onClick={()=>addBlock("image")}>Add image</button>
-    <button onClick={()=>addBlock("button")}>Add button</button>
+      <button onClick={() => addBlock("text")}>Add text</button>
+      <button onClick={() => addBlock("image")}>Add image</button>
+      <button onClick={() => addBlock("button")}>Add button</button>
     </div>
-    
-
   )
 }
 

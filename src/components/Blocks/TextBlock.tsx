@@ -1,13 +1,14 @@
+import React from "react"
 
 
 
 
-const TextBlock = ({ text, updateBlock }) => {
+const TextBlock = ({ text, updateBlock }:{ text?: string, updateBlock: (url: string) => void }) => {
   return (
     <div>
 
       <textarea
-        value={text} onChange={updateBlock} placeholder='Enter your text here'>
+      value={text} onChange={(e)=>updateBlock(e.target.value)} placeholder='Enter your text here'>
 
 
       </textarea>
@@ -16,4 +17,4 @@ const TextBlock = ({ text, updateBlock }) => {
   )
 }
 
-export default TextBlock
+export default React.memo(TextBlock)
