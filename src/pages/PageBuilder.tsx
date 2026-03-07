@@ -6,7 +6,7 @@ import { DndContext, closestCenter   } from "@dnd-kit/core"
 import { SortableContext,  verticalListSortingStrategy,arrayMove} from "@dnd-kit/sortable"
 import type { Block, BlockType } from "../types/blockTypes"
 import type { DragEndEvent } from "@dnd-kit/core";
-
+import { useCallback } from "react"
 
 
 
@@ -21,7 +21,7 @@ const PageBuilder = () => {
     }
 
 
-    const updateBlock = (id: string, data: Block) => {
+    const updateBlock = useCallback((id: string, data: Block) => {
 
         setBlocks(prevBlocks => {
             return prevBlocks.map(prevBlock => {
@@ -32,7 +32,7 @@ const PageBuilder = () => {
                 return prevBlock
             })
         })
-    }
+    },[])
 
     const handleDragEnd = (event:DragEndEvent ) => {
         const { active, over } = event

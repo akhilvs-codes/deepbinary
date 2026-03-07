@@ -16,21 +16,15 @@ const MainArea = ({ block, updateBlock }: {
 
   const { transform, setNodeRef, attributes, listeners, transition } = useSortable({ id: block.id })
 
-
-
-
   return (
     <>
 
       <div className='flex w-full justify-between mt-3'
-
-
         style={{ transform: CSS.Transform.toString(transform), transition }}
         ref={setNodeRef}
       >
 
         <div>
-
 
           {block.type == "text" && (
 
@@ -39,15 +33,13 @@ const MainArea = ({ block, updateBlock }: {
 
           )}
 
-
           {block.type == "image" && (
 
             <ImageBlock imageUrl={block.imageUrl}
               updateBlock={(url: string) => updateBlock(block.id, { imageUrl: url })} />
 
           )}
-
-
+          
           {block.type == "button" && (
 
             <ButtonBlock color={block.color} label={block.label}

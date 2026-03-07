@@ -1,4 +1,4 @@
-import type React from "react"
+import React from "react"
 
 const ImageBlock = ({ imageUrl, updateBlock }: { imageUrl?: string, updateBlock: (url: string) => void }) => {
 
@@ -24,4 +24,4 @@ const ImageBlock = ({ imageUrl, updateBlock }: { imageUrl?: string, updateBlock:
   )
 }
 
-export default ImageBlock
+export default React.memo(ImageBlock)

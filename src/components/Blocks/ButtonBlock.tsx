@@ -1,3 +1,4 @@
+import React from "react";
 
 const ButtonBlock = ({ color, label, onChange }:{color?:string,label?:string,onChange:(data: { label?: string; color?: string })=>void}) => {
 
@@ -10,9 +11,7 @@ const ButtonBlock = ({ color, label, onChange }:{color?:string,label?:string,onC
 
         <input type="color" className="" onChange={(e) => onChange({ color: e.target.value })} />
 
-
         <button style={{ backgroundColor: color }} >{label || "Button"}</button>
-
 
       </div>
 
@@ -20,4 +19,5 @@ const ButtonBlock = ({ color, label, onChange }:{color?:string,label?:string,onC
   )
 }
 
-export default ButtonBlock
+
+export default React.memo(ButtonBlock)
