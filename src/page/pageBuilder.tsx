@@ -2,7 +2,12 @@
 import Sidebar from "../components/Sidebar"
 import MainArea from "../components/MainArea"
 import { useLocalStorage } from "../hooks/useLocalStorage"
-
+import { DndContext, closestCenter } from "@dnd-kit/core"
+import {
+    SortableContext,
+    verticalListSortingStrategy,
+    arrayMove
+} from "@dnd-kit/sortable"
 
 export type BlockType = "text" | "image" | "button"
 
@@ -42,7 +47,18 @@ const PageBuilder = () => {
     }
 
 
+    const handleDragEnd = (event) => {
+        const { active, over } = event
 
+        if (!over || active.id === over.id) return
+
+        setBlocks(prev => {
+            const oldIndex = prev.findIndex(block => block.id == active.id)
+            const newIndex = prev.findIndex(block => block.id == over.id)
+
+            return arrayMove(prev, oldIndex, newIndex)
+        })
+    }
 
 
     return (
@@ -51,10 +67,18 @@ const PageBuilder = () => {
             <div className="flex">
 
                 <div className="w-2xl h-screen overflow-auto">
-                    {blocks.map(block => (
-                        <MainArea key={block.id} block={block} updateBlock={updateBlock} />
 
-                    ))}
+                    <DndContext collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+                        <SortableContext items={blocks.map(block => block.id)}
+                            strategy={verticalListSortingStrategy}
+                        >
+
+                            {blocks.map(block => (
+                                <MainArea key={block.id} block={block} updateBlock={updateBlock} />
+
+                            ))}
+                        </SortableContext>
+                    </DndContext>
                 </div>
 
                 <div className="flex items-center">
@@ -63,7 +87,7 @@ const PageBuilder = () => {
                 </div>
 
 
-            </div>
+            </div >
 
 
 
